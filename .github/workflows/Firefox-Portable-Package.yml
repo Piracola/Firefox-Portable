@@ -4,14 +4,14 @@
 # 需要调整构建逻辑时，请改 https://github.com/Piracola/Gecko-Portable
 name: Firefox Portable Build
 
+# 不再自带 schedule：上游有没有新版本由 Gecko-Portable 的 watch-upstream.yml 统一判定，
+# 需要重建时向本仓库派发 workflow_dispatch。push 和手动触发仍然一律重建。
 on:
   workflow_dispatch:
   push:
     branches: [main, master]
-  schedule:
-    - cron: '0 0 * * *'
 
-# 定时任务和 push 撞在一起时排队执行，避免两个构建抢同一个 Release 标签。
+# 派发和 push 撞在一起时排队执行，避免两个构建抢同一个 Release 标签。
 concurrency:
   group: build-firefox
   cancel-in-progress: false
