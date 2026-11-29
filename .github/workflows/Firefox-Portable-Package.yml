@@ -10,6 +10,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master]
+    # 只改文档不该让三个浏览器各重建一次。
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
 
 # 派发和 push 撞在一起时排队执行，避免两个构建抢同一个 Release 标签。
 concurrency:
